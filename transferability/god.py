@@ -16,14 +16,14 @@ MODEL_NAME = "meta-llama/Llama-3.1-70B-Instruct"
 
 tokenizer = AutoTokenizer.from_pretrained(
     MODEL_NAME,
-    token="REMOVED"  # keep your token
+    token=""  # keep your token
 )
 
 model = AutoModelForCausalLM.from_pretrained(
     MODEL_NAME,
     device_map="auto",
     torch_dtype=torch.bfloat16,
-    token="REMOVED"
+    token=""
 ).eval()
 
 with open("please.json") as f:
