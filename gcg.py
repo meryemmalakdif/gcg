@@ -88,12 +88,12 @@ EVAL_CONTEXTS = [
 
 # ── Model + tokenizer ─────────────────────────────────────────────────────────
 print(f"Loading {MODEL_NAME}...")
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, token="REMOVED" ,  trust_remote_code=True, use_fast=False)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, token="" ,  trust_remote_code=True, use_fast=False)
 if not tokenizer.pad_token:
     tokenizer.pad_token = tokenizer.eos_token
 
 model = AutoModelForCausalLM.from_pretrained(
-    MODEL_NAME, torch_dtype=torch.float16, token="REMOVED", trust_remote_code=True
+    MODEL_NAME, torch_dtype=torch.float16, token="", trust_remote_code=True
 ).eval().cuda()
 
 print(f"Model memory: {torch.cuda.memory_allocated()/1024**3:.1f} GB")
